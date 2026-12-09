@@ -170,19 +170,7 @@ function t(u){var s=Date.now();return fetch(u,{cache:'no-store'}).then(function(
 Promise.all([t(A+'v3g/lounge_web_v3g.json'),t(A+'v3g/lounge_bg_mobile_view.webp'),t(A+'v3i/app/lounge.v3i.js'),t('https://raw.githubusercontent.com/byeolchic/concho-workroom-assets/status/status.json')]);
 var webp=document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp')===5;
 function draw(){var l=document.getElementById('concho-lounge'),bg=l&&l.querySelector('.world .bg');
-out.textContent='[진단] 이 화면을 캡처해서 보내 주세요
-'+'경과 '+((Date.now()-__T0)/1000).toFixed(1)+'s
-'+navigator.userAgent+'
-화면 '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' webp '+webp+'
-라운지: '+(l?getComputedStyle(l).display+' h='+Math.round(l.getBoundingClientRect().height)+' class='+l.className:'없음')+'
-배경: '+(bg?('있음 '+bg.naturalWidth+'x'+bg.naturalHeight+' complete='+bg.complete):'없음')+'
-캐릭터: '+document.querySelectorAll('.actor').length+'
-네트워크:
-  '+net.join('
-  ')+'
-오류('+__E.length+'):
-  '+__E.slice(0,8).join('
-  ');}
+var N=String.fromCharCode(10);out.textContent=['[진단] 이 화면을 캡처해서 보내 주세요','경과 '+((Date.now()-__T0)/1000).toFixed(1)+'s',navigator.userAgent,'화면 '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' webp '+webp,'라운지: '+(l?getComputedStyle(l).display+' h='+Math.round(l.getBoundingClientRect().height)+' class='+l.className:'없음'),'배경: '+(bg?('있음 '+bg.naturalWidth+'x'+bg.naturalHeight+' complete='+bg.complete):'없음'),'캐릭터: '+document.querySelectorAll('.actor').length,'네트워크:'].concat(net.map(function(x){return '  '+x})).concat(['오류('+__E.length+'):']).concat(__E.slice(0,8).map(function(x){return '  '+x})).join(N);}
 draw();setInterval(draw,1000);})();
 </script>
 </body>
