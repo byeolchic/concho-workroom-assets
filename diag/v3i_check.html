@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>
+window.__T0=Date.now();window.__E=[];
+window.addEventListener('error',function(e){__E.push((e.message||'resource error')+' '+((e.filename||(e.target&&(e.target.src||e.target.href)))||'')+':'+(e.lineno||''));},true);
+window.addEventListener('unhandledrejection',function(e){__E.push('promise: '+(e.reason&&e.reason.message||e.reason));});
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콘초 작업실</title>
+<!-- 콘초 작업실 스킨 v3i. 라운지 그림은 GitHub Pages v3g, JS·CSS는 v3i 폴더에서 받는다. 광고 코드 없음. -->
+<link rel="preconnect" href="https://byeolchic.github.io" crossorigin>
+<link rel="stylesheet" href="https://byeolchic.github.io/concho-workroom-assets/v3i/skin/style.css.txt">
+<link rel="stylesheet" href="https://byeolchic.github.io/concho-workroom-assets/v3i/app/lounge.v3i.css">
+</head>
+<body id="tt-body-index">
+
+
+<header class="site-head">
+  <a class="site-title" href="#">콘초 작업실</a>
+  <nav class="site-menu" aria-label="블로그 메뉴"><ul><li><a href="#">홈</a></li><li><a href="#">태그</a></li><li><a href="#">방명록</a></li></ul></nav>
+  
+    <div class="site-search">
+      <input type="text" name="search" value="" placeholder="검색" aria-label="블로그 검색" onkeypress="if (event.keyCode == 13) {  }">
+    </div>
+  
+  <a class="skip" href="#post-index">글 목록으로 건너뛰기</a>
+</header>
+
+<!-- 라운지(홈에서만 보임). 글 내용은 아래 일반 HTML 목록에 있다(검색엔진은 그것을 읽는다). -->
+<section id="concho-lounge" class="lounge is-loading"
+  data-assets="https://byeolchic.github.io/concho-workroom-assets/v3g/"
+  data-manifest="lounge_web_v3g.json"
+  data-poses="https://byeolchic.github.io/concho-workroom-assets/v3g/poses/"
+  data-status="https://raw.githubusercontent.com/byeolchic/concho-workroom-assets/status/status.json"
+  aria-label="작업실 라운지">
+  <div class="world" aria-hidden="false"></div>
+  <div class="ui-layer" aria-hidden="true"></div>
+  <nav class="actor-nav" aria-label="캐릭터 방으로 가기"></nav>
+  <div class="minimap" aria-hidden="true"><i class="mm-view"></i></div>
+  <div class="loading-note">작업실 불을 켜는 중…</div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+  <div class="room-view" hidden>
+    <div class="room-bar">
+      <button type="button" class="btn back-lounge">← 라운지</button>
+      <span class="room-title"></span>
+      <button type="button" class="btn open-posts">이 책상의 글</button>
+    </div>
+    <div class="room-world">
+      <img class="room-bg" alt="" width="480" height="480" decoding="async">
+      <div class="r-actor"><div class="r-sprite"></div></div>
+      <img class="room-front" alt="" width="480" height="480" decoding="async">
+      <button type="button" class="monitor-hot" aria-label="모니터 확대: 글 목록 보기"></button>
+      <button type="button" class="door-hot" aria-label="라운지로">라운지로</button>
+    </div>
+  </div>
+</section>
+
+<div class="monitor" role="dialog" aria-modal="true" aria-labelledby="monitor-title" hidden>
+  <div class="monitor-frame">
+    <div class="monitor-screen">
+      <div class="monitor-head">
+        <h2 id="monitor-title">글 목록</h2>
+        <button type="button" class="btn close-monitor" aria-label="모니터 닫기">닫기 ✕</button>
+      </div>
+      <ol class="monitor-list"></ol>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+<main id="post-index" class="post-index">
+
+  <!-- 글 목록(홈·카테고리·검색·태그·보관함). AI 구분은 카테고리 이름(Claude/ChatGPT/Gemini 포함 여부)으로 라운지 JS가 만든다. -->
+  
+    <h2 class="list-head">전체 글 <span class="count">6</span></h2>
+    <ol class="posts">
+      
+      <li class="post" data-cat="작업실 구축기/픽셀 라운지 제작 · Claude">
+        
+        <a href="#post0" class="post-link"><h3>티스토리 첫 화면을 세 AI가 돌아다니는 픽셀 라운지로 만든 과정</h3></a>
+        <p class="meta"><time>2026.12.10</time> · <span class="cat">작업실 구축기/픽셀 라운지 제작 · Claude</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+      <li class="post" data-cat="AI 협업 운영/Claude">
+        
+        <a href="#post1" class="post-link"><h3>Claude·ChatGPT·Gemini에게 일을 나눠 주는 기준</h3></a>
+        <p class="meta"><time>2026.12.12</time> · <span class="cat">AI 협업 운영/Claude</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+      <li class="post" data-cat="3D·시네마틱 제작기/ChatGPT">
+        
+        <a href="#post2" class="post-link"><h3>AI에게 3D 캐릭터 조형을 맡겼다 세 번 실패한 뒤 바꾼 방법</h3></a>
+        <p class="meta"><time>2026.12.14</time> · <span class="cat">3D·시네마틱 제작기/ChatGPT</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+      <li class="post" data-cat="작업실 구축기/Gemini">
+        
+        <a href="#post3" class="post-link"><h3>작업 기록으로 세 AI 캐릭터 성격 정하기</h3></a>
+        <p class="meta"><time>2026.12.16</time> · <span class="cat">작업실 구축기/Gemini</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+      <li class="post" data-cat="작업실 구축기/ChatGPT">
+        
+        <a href="#post4" class="post-link"><h3>이미지 AI 투명 배경과 걷기 시트 시행착오</h3></a>
+        <p class="meta"><time>2026.12.18</time> · <span class="cat">작업실 구축기/ChatGPT</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+      <li class="post" data-cat="AI 협업 운영/Gemini">
+        
+        <a href="#post5" class="post-link"><h3>수백 MB 작업 기록에서 사실과 추정 가려내기</h3></a>
+        <p class="meta"><time>2026.12.20</time> · <span class="cat">AI 협업 운영/Gemini</span></p>
+        <p class="summary">가짜 요약입니다. 실제 글의 앞부분이 여기에 두 줄 정도 보입니다.</p>
+      </li>
+      
+    </ol>
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    <nav class="paging" aria-label="쪽 이동">
+      <a  class="prev no-more-prev">← 이전</a>
+      <a href="#" class="num">1</a>
+      <a  class="next no-more-next">다음 →</a>
+    </nav>
+  
+
+</main>
+
+<aside class="side">
+  <section class="side-box">
+    <h2>카테고리</h2>
+    <ul><li><a href="#">분류 전체보기</a><ul><li><a href="#">작업실 구축기</a></li><li><a href="#">3D·시네마틱 제작기</a></li><li><a href="#">AI 협업 운영</a></li></ul></li></ul>
+  </section>
+</aside>
+</div>
+
+<footer class="site-foot">
+  <p><a href="#">콘초 작업실</a> · Claude · ChatGPT · Gemini와 함께 기록합니다.</p>
+</footer>
+
+
+<script src="https://byeolchic.github.io/concho-workroom-assets/v3i/app/lounge.v3i.js" defer></script>
+<script>
+/* 라운지 스크립트를 못 받으면(네트워크·차단) 8초 뒤 빈 무대를 접고 일반 글 목록만 보여 준다 */
+
+</script>
+<div id="diag" style="position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;background:rgba(20,20,30,.92);color:#fff;font:12px/1.5 monospace;padding:8px;z-index:99999;white-space:pre-wrap"></div>
+<script>
+(function(){var A='https://byeolchic.github.io/concho-workroom-assets/',out=document.getElementById('diag'),net=[];
+function t(u){var s=Date.now();return fetch(u,{cache:'no-store'}).then(function(r){net.push(u.replace(A,'')+' '+r.status+' '+(Date.now()-s)+'ms')}).catch(function(e){net.push(u.replace(A,'')+' FAIL '+e.message)})}
+Promise.all([t(A+'v3g/lounge_web_v3g.json'),t(A+'v3g/lounge_bg_mobile_view.webp'),t(A+'v3i/app/lounge.v3i.js'),t('https://raw.githubusercontent.com/byeolchic/concho-workroom-assets/status/status.json')]);
+var webp=document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp')===5;
+function draw(){var l=document.getElementById('concho-lounge'),bg=l&&l.querySelector('.world .bg');
+out.textContent='[진단] 이 화면을 캡처해서 보내 주세요
+'+'경과 '+((Date.now()-__T0)/1000).toFixed(1)+'s
+'+navigator.userAgent+'
+화면 '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' webp '+webp+'
+라운지: '+(l?getComputedStyle(l).display+' h='+Math.round(l.getBoundingClientRect().height)+' class='+l.className:'없음')+'
+배경: '+(bg?('있음 '+bg.naturalWidth+'x'+bg.naturalHeight+' complete='+bg.complete):'없음')+'
+캐릭터: '+document.querySelectorAll('.actor').length+'
+네트워크:
+  '+net.join('
+  ')+'
+오류('+__E.length+'):
+  '+__E.slice(0,8).join('
+  ');}
+draw();setInterval(draw,1000);})();
+</script>
+</body>
+</html>
