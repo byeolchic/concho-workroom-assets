@@ -1,0 +1,124 @@
+{
+ "name": "chatgpt",
+ "frame": [
+  144,
+  144
+ ],
+ "foot": [
+  72,
+  142
+ ],
+ "stand_height": 138,
+ "front": "chatgpt_front.webp",
+ "walk": {
+  "file": "chatgpt_walk.webp",
+  "cols": 4,
+  "rows": [
+   "front_sw",
+   "back_ne"
+  ],
+  "px_per_frame": 11
+ },
+ "poses": {
+  "back_stand": {
+   "file": "chatgpt_back_stand.webp",
+   "bbox": [
+    48,
+    4,
+    97,
+    142
+   ],
+   "height": 138
+  },
+  "back_walk": {
+   "file": "chatgpt_back_walk.webp",
+   "bbox": [
+    42,
+    4,
+    102,
+    142
+   ],
+   "height": 138
+  },
+  "sit_front": {
+   "file": "chatgpt_sit_front.webp",
+   "bbox": [
+    40,
+    20,
+    103,
+    142
+   ],
+   "height": 122,
+   "seat": [
+    72,
+    93
+   ]
+  },
+  "sit_back": {
+   "file": "chatgpt_sit_back.webp",
+   "bbox": [
+    40,
+    30,
+    104,
+    142
+   ],
+   "height": 112,
+   "seat": [
+    72,
+    102
+   ]
+  },
+  "lounge_front": {
+   "file": "chatgpt_lounge_front.webp",
+   "bbox": [
+    24,
+    15,
+    120,
+    142
+   ],
+   "height": 127,
+   "seat": [
+    72,
+    85
+   ]
+  },
+  "read_se": {
+   "file": "chatgpt_read_se.webp",
+   "bbox": [
+    40,
+    4,
+    103,
+    142
+   ],
+   "height": 138
+  },
+  "table_front": {
+   "file": "chatgpt_table_front.webp",
+   "bbox": [
+    40,
+    20,
+    105,
+    142
+   ],
+   "height": 122,
+   "seat": [
+    72,
+    93
+   ]
+  },
+  "table_back": {
+   "file": "chatgpt_table_back.webp",
+   "bbox": [
+    40,
+    30,
+    104,
+    142
+   ],
+   "height": 112,
+   "seat": [
+    72,
+    102
+   ]
+  }
+ }
+}

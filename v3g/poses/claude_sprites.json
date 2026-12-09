@@ -1,0 +1,124 @@
+{
+ "name": "claude",
+ "frame": [
+  144,
+  144
+ ],
+ "foot": [
+  72,
+  142
+ ],
+ "stand_height": 138,
+ "front": "claude_front.webp",
+ "walk": {
+  "file": "claude_walk.webp",
+  "cols": 4,
+  "rows": [
+   "front_sw",
+   "back_ne"
+  ],
+  "px_per_frame": 11
+ },
+ "poses": {
+  "back_stand": {
+   "file": "claude_back_stand.webp",
+   "bbox": [
+    47,
+    4,
+    97,
+    142
+   ],
+   "height": 138
+  },
+  "back_walk": {
+   "file": "claude_back_walk.webp",
+   "bbox": [
+    46,
+    4,
+    98,
+    142
+   ],
+   "height": 138
+  },
+  "sit_front": {
+   "file": "claude_sit_front.webp",
+   "bbox": [
+    42,
+    23,
+    102,
+    142
+   ],
+   "height": 119,
+   "seat": [
+    72,
+    94
+   ]
+  },
+  "sit_back": {
+   "file": "claude_sit_back.webp",
+   "bbox": [
+    42,
+    29,
+    102,
+    142
+   ],
+   "height": 113,
+   "seat": [
+    72,
+    101
+   ]
+  },
+  "lounge_front": {
+   "file": "claude_lounge_front.webp",
+   "bbox": [
+    22,
+    12,
+    123,
+    142
+   ],
+   "height": 130,
+   "seat": [
+    72,
+    84
+   ]
+  },
+  "read_se": {
+   "file": "claude_read_se.webp",
+   "bbox": [
+    48,
+    4,
+    97,
+    142
+   ],
+   "height": 138
+  },
+  "table_front": {
+   "file": "claude_table_front.webp",
+   "bbox": [
+    40,
+    23,
+    102,
+    142
+   ],
+   "height": 119,
+   "seat": [
+    72,
+    94
+   ]
+  },
+  "table_back": {
+   "file": "claude_table_back.webp",
+   "bbox": [
+    42,
+    29,
+    102,
+    142
+   ],
+   "height": 113,
+   "seat": [
+    72,
+    101
+   ]
+  }
+ }
+}

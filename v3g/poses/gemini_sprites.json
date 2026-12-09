@@ -1,0 +1,124 @@
+{
+ "name": "gemini",
+ "frame": [
+  144,
+  144
+ ],
+ "foot": [
+  72,
+  142
+ ],
+ "stand_height": 138,
+ "front": "gemini_front.webp",
+ "walk": {
+  "file": "gemini_walk.webp",
+  "cols": 4,
+  "rows": [
+   "front_sw",
+   "back_ne"
+  ],
+  "px_per_frame": 11
+ },
+ "poses": {
+  "back_stand": {
+   "file": "gemini_back_stand.webp",
+   "bbox": [
+    36,
+    4,
+    109,
+    142
+   ],
+   "height": 138
+  },
+  "back_walk": {
+   "file": "gemini_back_walk.webp",
+   "bbox": [
+    36,
+    4,
+    108,
+    142
+   ],
+   "height": 138
+  },
+  "sit_front": {
+   "file": "gemini_sit_front.webp",
+   "bbox": [
+    35,
+    10,
+    109,
+    142
+   ],
+   "height": 132,
+   "seat": [
+    72,
+    89
+   ]
+  },
+  "sit_back": {
+   "file": "gemini_sit_back.webp",
+   "bbox": [
+    33,
+    18,
+    111,
+    142
+   ],
+   "height": 124,
+   "seat": [
+    72,
+    97
+   ]
+  },
+  "lounge_front": {
+   "file": "gemini_lounge_front.webp",
+   "bbox": [
+    20,
+    21,
+    123,
+    142
+   ],
+   "height": 121,
+   "seat": [
+    72,
+    88
+   ]
+  },
+  "read_se": {
+   "file": "gemini_read_se.webp",
+   "bbox": [
+    34,
+    4,
+    109,
+    142
+   ],
+   "height": 138
+  },
+  "table_front": {
+   "file": "gemini_table_front.webp",
+   "bbox": [
+    30,
+    8,
+    115,
+    142
+   ],
+   "height": 134,
+   "seat": [
+    72,
+    88
+   ]
+  },
+  "table_back": {
+   "file": "gemini_table_back.webp",
+   "bbox": [
+    32,
+    17,
+    112,
+    142
+   ],
+   "height": 125,
+   "seat": [
+    72,
+    97
+   ]
+  }
+ }
+}
