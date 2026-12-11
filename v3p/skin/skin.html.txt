@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[##_page_title_##]</title>
+<!-- 콘초 작업실 스킨 v3p(v3o + 카테고리 목록 중복 숨김). 라운지 그림은 GitHub Pages v3g, JS·CSS는 v3o 폴더에서 받는다. 광고 코드 없음. -->
+<link rel="preconnect" href="https://byeolchic.github.io" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="https://byeolchic.github.io/concho-workroom-assets/v3o/app/lounge.v3o.css">
+</head>
+<body id="[##_body_id_##]">
+<s_t3>
+
+<header class="site-head">
+  <a class="site-title" href="[##_blog_link_##]">[##_title_##]</a>
+  <nav class="site-menu" aria-label="블로그 메뉴">[##_blog_menu_##]</nav>
+  <s_search>
+    <div class="site-search">
+      <input type="text" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="검색" aria-label="블로그 검색" onkeypress="if (event.keyCode == 13) { [##_search_onclick_submit_##] }">
+    </div>
+  </s_search>
+  <a class="skip" href="#post-index">글 목록으로 건너뛰기</a>
+</header>
+
+<!-- 라운지(홈에서만 보임). 글 내용은 아래 일반 HTML 목록에 있다(검색엔진은 그것을 읽는다). -->
+<section id="concho-lounge" class="lounge is-loading"
+  data-assets="https://byeolchic.github.io/concho-workroom-assets/v3g/"
+  data-manifest="lounge_web_v3g.json"
+  data-poses="https://byeolchic.github.io/concho-workroom-assets/v3g/poses/"
+  data-status="https://raw.githubusercontent.com/byeolchic/concho-workroom-assets/status/status.json"
+  aria-label="작업실 라운지">
+  <div class="world" aria-hidden="false"></div>
+  <div class="ui-layer" aria-hidden="true"></div>
+  <nav class="actor-nav" aria-label="캐릭터 방으로 가기"></nav>
+  <div class="minimap" aria-hidden="true"><i class="mm-view"></i></div>
+  <div class="loading-note">작업실 불을 켜는 중…</div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+  <div class="room-view" hidden>
+    <div class="room-bar">
+      <button type="button" class="btn back-lounge">← 라운지</button>
+      <span class="room-title"></span>
+      <button type="button" class="btn open-posts">이 책상의 글</button>
+    </div>
+    <div class="room-world">
+      <img class="room-bg" alt="" width="480" height="480" decoding="async">
+      <div class="r-actor"><div class="r-sprite"></div></div>
+      <img class="room-front" alt="" width="480" height="480" decoding="async">
+      <button type="button" class="monitor-hot" aria-label="모니터 확대: 글 목록 보기"></button>
+      <button type="button" class="door-hot" aria-label="라운지로">라운지로</button>
+    </div>
+  </div>
+</section>
+
+<div class="monitor" role="dialog" aria-modal="true" aria-labelledby="monitor-title" hidden>
+  <div class="monitor-frame">
+    <div class="monitor-screen">
+      <div class="monitor-head">
+        <h2 id="monitor-title">글 목록</h2>
+        <button type="button" class="btn close-monitor" aria-label="모니터 닫기">닫기 ✕</button>
+      </div>
+      <ol class="monitor-list"></ol>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+<main id="post-index" class="post-index">
+
+  <!-- 글 목록(홈·카테고리·검색·태그·보관함). AI 구분은 카테고리 이름(Claude/ChatGPT/Gemini 포함 여부)으로 라운지 JS가 만든다. -->
+  <s_list>
+    <h2 class="list-head">[##_list_conform_##] <span class="count">[##_list_count_##]</span></h2>
+    <ol class="posts">
+      <s_list_rep>
+      <li class="post" data-cat="[##_list_rep_category_##]">
+        <s_list_rep_thumbnail><img class="thumb" src="[##_list_rep_thumbnail_##]" alt="" loading="lazy" decoding="async"></s_list_rep_thumbnail>
+        <a href="[##_list_rep_link_##]" class="post-link"><h3>[##_list_rep_title_text_##]</h3></a>
+        <p class="meta"><time>[##_list_rep_regdate_##]</time> · <span class="cat">[##_list_rep_category_##]</span></p>
+        <p class="summary">[##_list_rep_summary_##]</p>
+      </li>
+      </s_list_rep>
+    </ol>
+    <s_list_empty><p class="empty">아직 올라온 글이 없어요. 곧 첫 글을 올릴게요.</p></s_list_empty>
+  </s_list>
+
+  <s_article_rep>
+    <!-- 홈에서 '내용' 형식으로 보일 때 -->
+    <s_index_article_rep>
+    <article class="post index-post" data-cat="[##_article_rep_category_##]">
+      <a href="[##_article_rep_link_##]" class="post-link"><h3>[##_article_rep_title_##]</h3></a>
+      <p class="meta"><time>[##_article_rep_simple_date_##]</time> · <span class="cat">[##_article_rep_category_##]</span></p>
+      <p class="summary">[##_article_rep_summary_##]</p>
+    </article>
+    </s_index_article_rep>
+
+    <!-- 글 하나 화면 -->
+    <s_permalink_article_rep>
+    <article class="entry">
+      <header class="entry-head">
+        <p class="entry-cat"><a href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a></p>
+        <h1 class="entry-title">[##_article_rep_title_##]</h1>
+        <p class="meta"><time>[##_article_rep_date_##]</time></p>
+      </header>
+      <div class="entry-body">[##_article_rep_desc_##]</div>
+      <section class="entry-comments">[##_comment_group_##]</section>
+    </article>
+    </s_permalink_article_rep>
+  </s_article_rep>
+
+  <s_article_protected>
+    <article class="entry protected">
+      <h1 class="entry-title">[##_article_rep_title_##]</h1>
+      <p>보호된 글입니다. 비밀번호를 입력해 주세요.</p>
+      <input type="password" id="[##_article_password_##]" class="protected-input" onkeydown="if (event.keyCode == 13) [##_article_dissolve_##]" aria-label="비밀번호">
+      <button type="button" class="btn" onclick="[##_article_dissolve_##]">확인</button>
+    </article>
+  </s_article_protected>
+
+  <s_notice_rep>
+    <article class="entry notice">
+      <h1 class="entry-title"><a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a></h1>
+      <p class="meta"><time>[##_notice_rep_date_##]</time></p>
+      <div class="entry-body">[##_notice_rep_desc_##]</div>
+    </article>
+  </s_notice_rep>
+
+  <s_page_rep>
+    <article class="entry page">
+      <h1 class="entry-title">[##_article_rep_title_##]</h1>
+      <div class="entry-body">[##_article_rep_desc_##]</div>
+    </article>
+  </s_page_rep>
+
+  <s_tag>
+    <section class="tag-cloud">
+      <h2 class="list-head">태그</h2>
+      <ul>
+        <s_tag_rep><li><a href="[##_tag_link_##]" class="[##_tag_class_##]">[##_tag_name_##]</a></li></s_tag_rep>
+      </ul>
+    </section>
+  </s_tag>
+
+  <s_guest>
+    <section class="guestbook">
+      <h2 class="list-head">방명록</h2>
+      [##_guestbook_group_##]
+    </section>
+  </s_guest>
+
+  <s_paging>
+    <nav class="paging" aria-label="쪽 이동">
+      <a [##_prev_page_##] class="prev [##_no_more_prev_##]">← 이전</a>
+      <s_paging_rep><a [##_paging_rep_link_##] class="num">[##_paging_rep_link_num_##]</a></s_paging_rep>
+      <a [##_next_page_##] class="next [##_no_more_next_##]">다음 →</a>
+    </nav>
+  </s_paging>
+
+</main>
+
+<aside class="side">
+  <section class="side-box">
+    <h2>카테고리</h2>
+    [##_category_list_##]
+  </section>
+</aside>
+</div>
+
+<footer class="site-foot">
+  <p><a href="[##_blog_link_##]">[##_title_##]</a> · Claude · ChatGPT · Gemini와 함께 기록합니다.</p>
+</footer>
+
+</s_t3>
+<script src="https://byeolchic.github.io/concho-workroom-assets/v3o/app/lounge.v3o.js" defer></script>
+<script>
+/* 라운지 스크립트를 못 받으면(네트워크·차단) 8초 뒤 빈 무대를 접고 일반 글 목록만 보여 준다 */
+setTimeout(function () { var l = document.getElementById('concho-lounge'); if (l && !l.querySelector('.world .bg')) l.style.display = 'none'; }, 8000);
+</script>
+</body>
+</html>
