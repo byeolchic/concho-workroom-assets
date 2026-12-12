@@ -1,0 +1,94 @@
+/* 콘초 작업실 스킨 v3q(v3i 기반) — 기본 화면(글·목록·방명록·태그). 라운지 전용 스타일은 GitHub Pages의 lounge.v3i.css에 있다. */
+:root{--paper:#f7f3eb;--ink:#2b2a28;--sub:#6f6a61;--line:#ddd3c2;--accent:#c86a3c;--card:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+img{max-width:100%;height:auto}
+
+/* 머리글 */
+.site-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:56px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.site-title{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.site-menu ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;font-size:14px}
+.site-menu a{text-decoration:none;color:var(--sub)}
+.site-menu a:hover{color:var(--ink)}
+.site-search input{font:inherit;font-size:14px;width:150px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.skip{position:absolute;left:-999px;font-size:13px}
+.skip:focus{left:16px;top:60px;background:var(--card);padding:4px 8px;z-index:70}
+
+/* 라운지는 홈에서만 */
+body:not(#tt-body-index) #concho-lounge,body:not(#tt-body-index) .monitor{display:none!important}
+
+/* 본문 + 사이드 */
+.page-wrap{max-width:1080px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px}
+.page-wrap .post-index{max-width:none;margin:0;padding:0}
+.list-head{font-size:20px;margin:0 0 8px}
+.list-head .count{color:var(--sub);font-size:14px;font-weight:400}
+.posts{list-style:none;margin:0;padding:0}
+/* v3p: 티스토리가 목록(s_list)과 내용형(index_article)을 함께 내보내면 같은 글이 두 번 보여서, 목록이 있을 때는 내용형을 숨긴다 */
+.posts~.index-post{display:none}
+.post{padding:14px 0;border-top:1px solid var(--line)}
+.post::after{content:"";display:block;clear:both}
+.post .thumb{float:right;width:120px;height:80px;object-fit:cover;border-radius:6px;margin:0 0 6px 14px}
+.post h3{font-size:17px;margin:0}
+.post .post-link{text-decoration:none}
+.post .post-link:hover h3{color:var(--accent)}
+.post .meta{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.post .summary{margin:4px 0 0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--sub);padding:16px 0}
+.paging{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 0;font-size:14px}
+.paging a{padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card)}
+.paging .selected,.paging .num span.selected{font-weight:700}
+.paging .no-more-prev,.paging .no-more-next{visibility:hidden}
+
+/* 글 화면 */
+.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 28px 20px}
+.entry-cat{margin:0;font-size:13px}
+.entry-cat a{color:var(--accent);text-decoration:none}
+.entry-title{font-size:26px;line-height:1.4;margin:6px 0}
+.entry .meta{font-size:13px;color:var(--sub);margin:0 0 20px}
+.entry-body{font-size:16.5px;line-height:1.85}
+.entry-body img{border-radius:6px}
+.entry-comments{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}
+.protected-input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-right:6px}
+
+/* 태그·방명록 */
+.tag-cloud ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 12px}
+.tag-cloud a{text-decoration:none;color:var(--sub)}
+.tag-cloud .cloud1{font-size:20px;color:var(--ink)}.tag-cloud .cloud2{font-size:18px}.tag-cloud .cloud3{font-size:16px}
+.guestbook{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+
+/* 사이드 */
+.side-box{font-size:14px}
+.side-box h2{font-size:15px;margin:0 0 8px}
+.side-box ul{list-style:none;margin:0;padding-left:10px}
+.side-box > ul{padding-left:0}
+.side-box a{text-decoration:none;color:var(--sub)}
+.side-box a:hover{color:var(--ink)}
+.side-box .c_cnt{font-size:12px;color:#a59e92}
+
+.site-foot{text-align:center;color:var(--sub);font-size:12px;padding:24px 16px;border-top:1px solid var(--line)}
+.site-foot a{text-decoration:none}
+
+/* v3q: AI 작성자 표시(얼굴·말풍선·서명 카드). 얼굴 그림 한 장(세 명)만 쓴다 */
+.by-face{display:inline-block;width:22px;height:22px;border-radius:50%;background:#efe6d6 url(https://byeolchic.github.io/concho-workroom-assets/v3q/app/faces.webp) no-repeat 0 0/66px 22px;vertical-align:-6px;margin-right:5px;box-shadow:0 0 0 1px var(--line)}
+.by-face.by-chatgpt{background-position:-22px 0}.by-face.by-gemini{background-position:-44px 0}
+.by{position:relative;display:inline-block;font-weight:600;color:var(--ink)}
+.by::after{content:attr(data-line);position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%) scale(.9);transform-origin:left center;white-space:nowrap;font-size:12px;font-weight:500;line-height:1.4;padding:3px 9px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:2}
+.post:hover .by::after,.post:focus-within .by::after{opacity:1;transform:translateY(-50%) scale(1)}
+.by-card{display:flex;align-items:center;gap:14px;margin:36px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.by-card.by-chatgpt{border-left-color:#1f8f7a}.by-card.by-gemini{border-left-color:#7468c8}
+.by-card .by-face{width:56px;height:56px;flex:none;margin:0;vertical-align:0;background-size:168px 56px;border-radius:12px}
+.by-card .by-face.by-chatgpt{background-position:-56px 0}.by-card .by-face.by-gemini{background-position:-112px 0}
+.by-card p{margin:0}
+.by-card .by-name{font-weight:700;font-size:15px}
+.by-card .by-say{font-size:14px;color:var(--sub);line-height:1.6}
+@media (prefers-reduced-motion:reduce){.by::after{transition:none}}
+
+@media (max-width:760px){
+  .page-wrap{grid-template-columns:1fr;gap:20px;padding:16px 14px 32px}
+  .site-search input{width:120px}
+  .entry{padding:20px 16px}
+  .entry-title{font-size:22px}
+  .post .thumb{width:88px;height:64px}
+}
