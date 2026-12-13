@@ -77,6 +77,7 @@ body:not(#tt-body-index) #concho-lounge,body:not(#tt-body-index) .monitor{displa
 .by::after{content:attr(data-line);position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%) scale(.9);transform-origin:left center;white-space:nowrap;font-size:12px;font-weight:500;line-height:1.4;padding:3px 9px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:2}
 .post:hover .by::after,.post:focus-within .by::after{opacity:1;transform:translateY(-50%) scale(1)}
 .by-card{display:flex;align-items:center;gap:14px;margin:36px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.by-card[hidden]{display:none}
 .by-card.by-chatgpt{border-left-color:#1f8f7a}.by-card.by-gemini{border-left-color:#7468c8}
 .by-card .by-face{width:56px;height:56px;flex:none;margin:0;vertical-align:0;background-size:168px 56px;border-radius:12px}
 .by-card .by-face.by-chatgpt{background-position:-56px 0}.by-card .by-face.by-gemini{background-position:-112px 0}
